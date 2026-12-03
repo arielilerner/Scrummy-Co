@@ -19,287 +19,249 @@
       --navy:       #1C2B52;
       --yellow:     #F5B93A;
       --sage:       #6F9672;
-      --pad-x:      clamp(20px, 6vw, 90px);
-      --section-y:  clamp(56px, 7vw, 90px);
+      --pad-x:      clamp(20px, 5vw, 70px);
       --ease:       cubic-bezier(0.22, 1, 0.36, 1);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background: var(--cream); color: var(--navy);
-      font-family: 'Quicksand', sans-serif; font-size: 18px; line-height: 1.65;
+      background: var(--cream-pale); color: var(--navy);
+      font-family: 'Quicksand', sans-serif; font-size: 17px; line-height: 1.6;
       overflow-x: hidden;
     }
     img { max-width: 100%; display: block; }
 
-    .display-h {
+    /* Display face. Ligatures are OFF because this webfont's "fi"
+       ligature glyph is broken (it rendered "Freezer fill" as garbage). */
+    .display-h, .serif {
       font-family: 'Recoleta', 'Playfair Display', serif;
-      font-size: clamp(34px, 5vw, 60px); font-weight: 800;
-      line-height: 1.1; letter-spacing: -0.01em;
+      font-variant-ligatures: none;
+      -webkit-font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
+      font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
     }
+    /* Prices stay in Quicksand — the display webfont's £ glyph is also broken */
+    .price-font { font-family: 'Quicksand', sans-serif; font-weight: 700; }
 
     /* ── NAV ── */
     .nav {
       position: fixed; inset: 0 0 auto; z-index: 200;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 14px var(--pad-x);
-      background: rgba(245,237,217,0.94);
+      padding: 12px var(--pad-x);
+      background: rgba(253,248,236,0.95);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(196,70,26,0.1);
     }
-    .nav__logo { height: 46px; width: auto; }
-    .nav__links { display: flex; gap: 32px; }
+    .nav__logo { height: 42px; width: auto; }
+    .nav__links { display: flex; gap: 28px; }
     .nav__links a {
-      font-size: 17px; font-weight: 700; color: var(--navy);
+      font-size: 16px; font-weight: 700; color: var(--navy);
       text-decoration: none; opacity: 0.65; transition: opacity 0.2s;
     }
     .nav__links a:hover, .nav__links a.active {
       opacity: 1; text-decoration: underline; text-underline-offset: 4px;
     }
 
-    /* ── PAGE HEAD ── */
-    .shop-head {
-      padding: calc(84px + var(--section-y)) var(--pad-x) var(--section-y);
-      text-align: center; background: var(--cream);
+    /* ── MAIN: product + packs + delivery, all in one view ── */
+    .shop-main {
+      padding: calc(66px + 34px) var(--pad-x) 56px;
+      background: var(--cream-pale);
     }
-    .shop-head h1 { color: var(--orange); margin-bottom: 14px; }
-    .shop-head p {
-      font-size: 19px; font-weight: 600; opacity: 0.68; max-width: 560px; margin: 0 auto;
+    .shop-grid {
+      max-width: 1180px; margin: 0 auto;
+      display: grid; grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(28px, 4vw, 56px); align-items: start;
     }
 
-    .wave { display: block; width: 100%; overflow: hidden; line-height: 0; margin-bottom: -1px; }
-    .wave svg { display: block; width: 100%; }
-
-    .section { padding: var(--section-y) var(--pad-x); }
-    .wrap { max-width: 1060px; margin: 0 auto; }
-
-    /* ── PRODUCT ── */
-    .section--product { background: var(--cream-pale); }
-    .product {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: clamp(32px, 5vw, 64px); align-items: center;
+    /* Left column */
+    .media-col { position: sticky; top: 86px; }
+    .media-card {
+      background: white; border-radius: 26px; padding: 14px;
+      box-shadow: 0 2px 18px rgba(28,43,82,0.07);
     }
-    .product__media { background: white; border-radius: 28px; padding: 18px; }
-    .product__eyebrow {
+    .page-kicker {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--orange);
+      margin-bottom: 8px;
+    }
+
+    /* Right column */
+    .product-name {
+      font-size: clamp(32px, 4vw, 46px); font-weight: 800;
+      color: var(--navy); line-height: 1.08; margin-bottom: 10px;
+    }
+    .product-desc { font-size: 17px; opacity: 0.78; margin-bottom: 16px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip {
+      background: var(--cream); border-radius: 99px;
+      padding: 6px 14px; font-size: 14px; font-weight: 700;
+    }
+
+    details.ing { margin-bottom: 24px; }
+    details.ing summary {
+      cursor: pointer; font-weight: 700; font-size: 15px;
+      color: var(--orange); list-style: none; padding: 4px 0;
+    }
+    details.ing summary::-webkit-details-marker { display: none; }
+    details.ing summary::before { content: '＋ '; }
+    details.ing[open] summary::before { content: '－ '; }
+    .ing__body {
+      font-size: 14.5px; line-height: 1.65; opacity: 0.85;
+      background: white; border-radius: 14px; padding: 16px 18px; margin-top: 8px;
+    }
+    .ing__body strong { color: var(--navy); }
+    .ing__allergens {
+      margin-top: 10px; padding-top: 10px;
+      border-top: 1px solid rgba(28,43,82,0.12); font-weight: 700; font-size: 13.5px;
+    }
+
+    .block-title {
       font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--orange); margin-bottom: 10px;
+      text-transform: uppercase; color: var(--navy); opacity: 0.55;
+      margin-bottom: 12px;
     }
-    .product__name {
-      font-family: 'Recoleta', 'Playfair Display', serif;
-      font-size: clamp(30px, 3.6vw, 44px); font-weight: 700;
-      color: var(--navy); line-height: 1.12; margin-bottom: 14px;
-    }
-    .product__desc { font-size: 17px; opacity: 0.78; margin-bottom: 22px; }
-    .spec-list { list-style: none; margin-bottom: 24px; }
-    .spec-list li {
-      font-size: 16px; font-weight: 600; padding: 9px 0;
-      border-bottom: 1px solid rgba(28,43,82,0.1); display: flex; gap: 12px;
-    }
-    .spec-list li:last-child { border-bottom: none; }
-    .spec-list .k { color: var(--orange); min-width: 108px; font-weight: 700; }
+    .divider { height: 1px; background: rgba(28,43,82,0.12); margin: 0 0 22px; }
 
-    details.ingredients { margin-top: 6px; }
-    details.ingredients summary {
-      cursor: pointer; font-weight: 700; font-size: 16px;
-      color: var(--orange); padding: 10px 0; list-style: none;
-    }
-    details.ingredients summary::-webkit-details-marker { display: none; }
-    details.ingredients summary::before { content: '＋ '; font-weight: 700; }
-    details.ingredients[open] summary::before { content: '－ '; }
-    .ingredients__body {
-      font-size: 15px; line-height: 1.7; opacity: 0.82;
-      background: white; border-radius: 16px; padding: 18px 20px; margin-top: 6px;
-    }
-    .ingredients__body strong { color: var(--navy); }
-    .allergen-note {
-      margin-top: 12px; padding-top: 12px;
-      border-top: 1px solid rgba(28,43,82,0.12);
-      font-size: 14px; font-weight: 700;
-    }
-
-    /* ── BUNDLES ── */
-    .section--bundles { background: var(--cream); }
-    .section-title { text-align: center; color: var(--orange); margin-bottom: 12px; }
-    .section-sub {
-      text-align: center; font-size: 18px; font-weight: 600;
-      opacity: 0.62; margin-bottom: 44px;
-    }
-    .bundle-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 24px; max-width: 760px; margin: 0 auto;
-    }
+    /* ── BUNDLES (compact, side by side) ── */
+    .bundles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 26px; }
     .bundle {
-      position: relative; background: white; border: 3px solid transparent;
-      border-radius: 26px; padding: 30px 26px; text-align: center;
-      cursor: pointer; transition: border-color 0.25s, transform 0.25s var(--ease), box-shadow 0.25s;
+      position: relative; background: white; border: 2.5px solid rgba(28,43,82,0.12);
+      border-radius: 20px; padding: 20px 16px 18px; text-align: center; cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s var(--ease), box-shadow 0.2s;
     }
-    .bundle:hover { transform: translateY(-4px); box-shadow: 0 14px 38px rgba(28,43,82,0.12); }
+    .bundle:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(28,43,82,0.1); }
     .bundle.selected {
-      border-color: var(--orange);
-      box-shadow: 0 14px 38px rgba(196,70,26,0.18);
+      border-color: var(--orange); background: #FFF9F2;
+      box-shadow: 0 10px 26px rgba(196,70,26,0.15);
     }
     .bundle__tag {
-      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
       background: var(--yellow); color: var(--navy);
-      font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
-      text-transform: uppercase; padding: 5px 14px; border-radius: 99px;
-      white-space: nowrap;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em;
+      text-transform: uppercase; padding: 4px 12px; border-radius: 99px; white-space: nowrap;
     }
-    .bundle__name {
-      font-family: 'Recoleta', 'Playfair Display', serif;
-      font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 4px;
-    }
-    .bundle__qty { font-size: 15px; font-weight: 600; opacity: 0.6; margin-bottom: 14px; }
-    .bundle__price {
-      font-family: 'Recoleta', 'Playfair Display', serif;
-      font-size: 38px; font-weight: 800; color: var(--orange); line-height: 1;
-    }
-    .bundle__each { font-size: 15px; font-weight: 600; opacity: 0.62; margin-top: 6px; }
+    .bundle__name { font-size: 19px; font-weight: 700; color: var(--navy); margin-bottom: 2px; }
+    .bundle__qty { font-size: 13.5px; font-weight: 600; opacity: 0.6; margin-bottom: 10px; }
+    .bundle__price { font-size: 30px; color: var(--orange); line-height: 1; }
+    .bundle__each { font-size: 13.5px; font-weight: 600; opacity: 0.62; margin-top: 5px; }
     .bundle__save {
-      display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700;
+      display: inline-block; margin-top: 7px; font-size: 11.5px; font-weight: 700;
       color: var(--sage); text-transform: uppercase; letter-spacing: 0.05em;
     }
-    .bundle__radio {
-      margin-top: 16px; font-size: 14px; font-weight: 700;
-      color: var(--orange); opacity: 0; transition: opacity 0.2s;
-    }
-    .bundle.selected .bundle__radio { opacity: 1; }
 
-    .delivery-note {
-      text-align: center; font-size: 15px; font-weight: 600;
-      opacity: 0.6; margin-top: 22px;
+    /* ── DELIVERY CARD ── */
+    .deliver-card {
+      background: var(--orange); border-radius: 22px; padding: 24px 22px;
     }
-
-    /* ── POSTCODE CHECK ── */
-    .section--check { background: var(--orange); }
-    .check-card {
-      max-width: 560px; margin: 0 auto; text-align: center;
+    .deliver-card h2 {
+      font-size: 23px; font-weight: 800; color: var(--cream);
+      margin-bottom: 6px; line-height: 1.2;
     }
-    .check-card h2 {
-      font-family: 'Recoleta', 'Playfair Display', serif;
-      font-size: clamp(28px, 3.6vw, 40px); font-weight: 800;
-      color: var(--cream); margin-bottom: 10px; line-height: 1.15;
+    .deliver-card > p {
+      font-size: 15px; font-weight: 600; color: var(--cream);
+      opacity: 0.88; margin-bottom: 16px;
     }
-    .check-card > p {
-      font-size: 17px; font-weight: 600; color: var(--cream);
-      opacity: 0.88; margin-bottom: 28px;
-    }
-    .pc-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .pc-row { display: flex; gap: 9px; flex-wrap: wrap; }
     .pc-input {
-      flex: 1; min-width: 200px; padding: 15px 20px; border: none; border-radius: 12px;
-      font-family: 'Quicksand', sans-serif; font-size: 18px; font-weight: 600;
-      color: var(--navy); background: var(--cream); outline: none;
-      text-transform: uppercase;
+      flex: 1; min-width: 150px; padding: 13px 16px; border: none; border-radius: 11px;
+      font-family: 'Quicksand', sans-serif; font-size: 17px; font-weight: 600;
+      color: var(--navy); background: var(--cream); outline: none; text-transform: uppercase;
     }
     .pc-input::placeholder { color: rgba(28,43,82,0.38); text-transform: none; }
     .btn {
-      padding: 15px 30px; border: none; border-radius: 12px; cursor: pointer;
-      font-family: 'Quicksand', sans-serif; font-size: 17px; font-weight: 700;
-      background: var(--navy); color: var(--cream); letter-spacing: 0.02em;
+      padding: 13px 26px; border: none; border-radius: 11px; cursor: pointer;
+      font-family: 'Quicksand', sans-serif; font-size: 16px; font-weight: 700;
+      background: var(--navy); color: var(--cream);
       transition: background 0.2s, transform 0.15s;
-      text-decoration: none; display: inline-block;
+      text-decoration: none; display: inline-block; text-align: center;
     }
     .btn:hover { background: #122042; transform: translateY(-1px); }
-    .btn--full { width: 100%; text-align: center; }
+    .btn:disabled { opacity: 0.55; cursor: default; transform: none; }
+    .btn--full { width: 100%; }
     .pc-error {
-      margin-top: 14px; font-size: 15px; font-weight: 700;
-      color: var(--cream); background: rgba(28,43,82,0.3);
-      padding: 10px 16px; border-radius: 10px;
+      margin-top: 11px; font-size: 14px; font-weight: 700; color: var(--cream);
+      background: rgba(28,43,82,0.3); padding: 9px 14px; border-radius: 10px;
     }
 
-    /* ── RESULT PANELS ── */
-    .result { margin-top: 26px; text-align: left; }
+    .result { margin-top: 16px; }
     .panel {
-      background: var(--cream); border-radius: 20px; padding: 28px 26px;
-      animation: panelIn 0.5s var(--ease) both;
+      background: var(--cream); border-radius: 16px; padding: 20px 18px;
+      animation: panelIn 0.45s var(--ease) both;
     }
-    @keyframes panelIn {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: none; }
+    @keyframes panelIn { from { opacity:0; transform: translateY(10px);} to {opacity:1;transform:none;} }
+    .panel__title { font-size: 20px; font-weight: 800; color: var(--orange); margin-bottom: 6px; }
+    .panel__text { font-size: 15px; opacity: 0.8; margin-bottom: 16px; }
+    .summary {
+      background: white; border-radius: 12px; padding: 13px 15px; margin-bottom: 14px;
+      font-size: 15px; font-weight: 600;
     }
-    .panel__title {
-      font-family: 'Recoleta', 'Playfair Display', serif;
-      font-size: 26px; font-weight: 800; color: var(--orange);
-      margin-bottom: 8px; text-align: center;
+    .summary .row { display: flex; justify-content: space-between; padding: 4px 0; }
+    .summary .row.total {
+      border-top: 2px solid rgba(28,43,82,0.12); margin-top: 6px; padding-top: 10px;
+      font-weight: 700; font-size: 17px; color: var(--orange);
     }
-    .panel__text {
-      font-size: 16px; opacity: 0.8; margin-bottom: 20px; text-align: center;
-    }
-    .order-summary {
-      background: white; border-radius: 14px; padding: 16px 18px; margin-bottom: 20px;
-      font-size: 16px; font-weight: 600;
-    }
-    .order-summary .row { display: flex; justify-content: space-between; padding: 5px 0; }
-    .order-summary .row.total {
-      border-top: 2px solid rgba(28,43,82,0.12); margin-top: 8px; padding-top: 12px;
-      font-weight: 700; font-size: 19px; color: var(--orange);
-    }
-
-    .field { margin-bottom: 16px; }
+    .field { margin-bottom: 12px; }
     .field label {
-      display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
-      opacity: 0.55; margin-bottom: 5px;
+      display: block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em;
+      opacity: 0.55; margin-bottom: 4px;
     }
     .field input, .field select {
-      width: 100%; padding: 13px 16px; border: 2px solid rgba(28,43,82,0.12);
-      border-radius: 12px; font-family: 'Quicksand', sans-serif;
-      font-size: 17px; font-weight: 600; color: var(--navy);
-      background: white; outline: none;
+      width: 100%; padding: 11px 14px; border: 2px solid rgba(28,43,82,0.12);
+      border-radius: 11px; font-family: 'Quicksand', sans-serif;
+      font-size: 16px; font-weight: 600; color: var(--navy); background: white; outline: none;
     }
     .field input:focus, .field select:focus { border-color: var(--orange); }
+    .mini-note { font-size: 13px; opacity: 0.62; margin-top: 11px; }
 
-    .mini-note { font-size: 14px; opacity: 0.6; margin-top: 14px; text-align: center; }
-
-    /* ── COMING SOON ── */
-    .section--soon { background: var(--cream-pale); }
+    /* ── COMING NEXT ── */
+    .wave { display: block; width: 100%; overflow: hidden; line-height: 0; margin-bottom: -1px; }
+    .wave svg { display: block; width: 100%; }
+    .section--soon { background: var(--cream); padding: 60px var(--pad-x) 70px; }
+    .soon-head { text-align: center; margin-bottom: 30px; }
+    .soon-head h2 { font-size: clamp(30px, 4vw, 44px); font-weight: 800; color: var(--orange); margin-bottom: 8px; }
+    .soon-head p { font-size: 17px; font-weight: 600; opacity: 0.62; }
     .soon-grid {
       display: grid; grid-template-columns: repeat(2, 1fr);
-      gap: 24px; max-width: 760px; margin: 0 auto 32px;
+      gap: 18px; max-width: 700px; margin: 0 auto 28px;
     }
     .soon-card {
-      background: white; border-radius: 24px; padding: 30px 26px; text-align: center;
-      border: 2px dashed rgba(28,43,82,0.18);
+      background: var(--cream-pale); border: 2px dashed rgba(28,43,82,0.2);
+      border-radius: 20px; padding: 24px 22px; text-align: center;
     }
-    .soon-card__name {
-      font-family: 'Recoleta', 'Playfair Display', serif;
-      font-size: 26px; font-weight: 700; color: var(--orange); margin-bottom: 6px;
-    }
-    .soon-card__desc { font-size: 15px; opacity: 0.7; }
-    .vote-form { max-width: 460px; margin: 0 auto; }
+    .soon-card__name { font-size: 23px; font-weight: 700; color: var(--orange); margin-bottom: 5px; }
+    .soon-card__desc { font-size: 14.5px; opacity: 0.72; }
+    .vote-form { max-width: 420px; margin: 0 auto; }
 
     /* ── FOOTER ── */
     footer {
-      background: var(--navy); color: white; padding: 38px var(--pad-x);
+      background: var(--navy); color: white; padding: 32px var(--pad-x);
       display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 20px;
+      flex-wrap: wrap; gap: 18px;
     }
-    .footer__logo { height: 38px; filter: brightness(0) invert(1); opacity: 0.82; }
-    .footer__copy { font-size: 15px; opacity: 0.4; }
-    .footer__links { display: flex; gap: 22px; }
+    .footer__logo { height: 34px; filter: brightness(0) invert(1); opacity: 0.82; }
+    .footer__copy { font-size: 14px; opacity: 0.4; }
+    .footer__links { display: flex; gap: 20px; }
     .footer__links a {
-      color: white; font-size: 16px; font-weight: 600;
+      color: white; font-size: 15px; font-weight: 600;
       text-decoration: none; opacity: 0.55; transition: opacity 0.2s;
     }
     .footer__links a:hover { opacity: 1; }
 
     .hidden { display: none !important; }
-
-    /* Setup warning — only visible while Stripe links are placeholders */
     .setup-warn {
-      background: #FFF3C8; border: 2px solid var(--yellow); border-radius: 12px;
-      padding: 14px 16px; font-size: 14px; font-weight: 700; color: #7A5600;
-      margin-bottom: 16px;
+      background: #FFF3C8; border: 2px solid var(--yellow); border-radius: 11px;
+      padding: 12px 14px; font-size: 13.5px; font-weight: 700; color: #7A5600; margin-bottom: 14px;
     }
 
-    @media (max-width: 860px) {
-      .product { grid-template-columns: 1fr; }
-      .product__media { max-width: 420px; margin: 0 auto; }
+    @media (max-width: 900px) {
+      .shop-grid { grid-template-columns: 1fr; gap: 26px; }
+      .media-col { position: static; max-width: 380px; margin: 0 auto; }
     }
-    @media (max-width: 620px) {
-      body { font-size: 17px; }
-      .bundle-grid, .soon-grid { grid-template-columns: 1fr; max-width: 400px; }
-      .nav__links { gap: 18px; }
-      .nav__links a { font-size: 15px; }
+    @media (max-width: 560px) {
+      .bundles { grid-template-columns: 1fr; }
+      .soon-grid { grid-template-columns: 1fr; max-width: 380px; }
+      .nav__links { gap: 16px; }
+      .nav__links a { font-size: 14.5px; }
       footer { flex-direction: column; text-align: center; }
     }
   </style>
@@ -316,156 +278,98 @@
 </nav>
 
 
-<header class="shop-head">
-  <h1 class="display-h">Stock the freezer</h1>
-  <p>Delivered frozen to your door. Straight into the freezer, and breakfast is sorted for weeks.</p>
-</header>
+<!-- ══ EVERYTHING THAT MATTERS, IN ONE VIEW ══ -->
+<main class="shop-main">
+  <div class="shop-grid">
 
-
-<div class="wave" style="background:var(--cream);">
-  <svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0,28 C240,56 480,0 720,28 C960,56 1200,8 1440,28 L1440,58 L0,58 Z" fill="#FDF8EC"/>
-  </svg>
-</div>
-
-
-<!-- ══ PRODUCT ══ -->
-<section class="section section--product">
-  <div class="wrap product">
-    <div class="product__media">
-      <img src="images/pouch-front.jpg" alt="Scrummy &amp; Co. Banana Oat Pancakes, 180g pouch">
+    <!-- Left: the pouch -->
+    <div class="media-col">
+      <div class="media-card">
+        <img src="images/pouch-front.jpg" alt="Scrummy &amp; Co. Banana Oat Pancakes, 180g pouch">
+      </div>
     </div>
+
+    <!-- Right: details, packs, delivery -->
     <div>
-      <p class="product__eyebrow">Our first flavour</p>
-      <h2 class="product__name">Banana Oat Pancakes</h2>
-      <p class="product__desc">The one that started it all. Sweet, familiar and loved by every little one — the perfect first pancake. Sweetened with nothing but real fruit.</p>
+      <p class="page-kicker">Our first flavour</p>
+      <h1 class="product-name display-h">Banana Oat Pancakes</h1>
+      <p class="product-desc">The one that started it all. Sweet, familiar and loved by every little one — the perfect first pancake. Sweetened with nothing but real fruit.</p>
 
-      <ul class="spec-list">
-        <li><span class="k">Size</span><span>180g pouch</span></li>
-        <li><span class="k">Suitable</span><span>From 6 months</span></li>
-        <li><span class="k">To serve</span><span>Toaster 3 min, or microwave 40 sec</span></li>
-        <li><span class="k">Storage</span><span>Keep frozen at −18°C</span></li>
-      </ul>
+      <div class="chips">
+        <span class="chip">180g pouch</span>
+        <span class="chip">From 6 months</span>
+        <span class="chip">Toaster 3 min</span>
+        <span class="chip">Keep frozen</span>
+      </div>
 
-      <details class="ingredients">
+      <details class="ing">
         <summary>Ingredients &amp; allergens</summary>
-        <div class="ingredients__body">
+        <div class="ing__body">
           Banana (39%), <strong>Whole Milk</strong>, <strong>Eggs</strong>, Organic <strong>Oats</strong> (12%),
           Organic Wholemeal <strong>Wheat Flour</strong>, Chia Seeds, Milled Flaxseed,
           Raising Agents (Disodium Diphosphate, Sodium Hydrogen Carbonate; Rice Flour).
-          <div class="allergen-note">
-            Contains milk, egg, oats and wheat. Made in a kitchen that handles all 14 allergens.
-          </div>
+          <div class="ing__allergens">Contains milk, egg, oats and wheat. Made in a kitchen that handles all 14 allergens.</div>
         </div>
       </details>
+
+      <div class="divider"></div>
+
+      <p class="block-title">Pick your pack</p>
+      <div class="bundles">
+        <div class="bundle selected" data-bundle="starter" data-qty="3" data-price="13.50" data-label="Starter pack — 3 pouches" tabindex="0" role="button" aria-pressed="true">
+          <div class="bundle__name serif">Starter pack</div>
+          <div class="bundle__qty">3 pouches</div>
+          <div class="bundle__price price-font">£13.50</div>
+          <div class="bundle__each">£4.50 per pouch</div>
+        </div>
+        <div class="bundle" data-bundle="freezer" data-qty="6" data-price="24.00" data-label="Freezer fill — 6 pouches" tabindex="0" role="button" aria-pressed="false">
+          <div class="bundle__tag">Best value</div>
+          <div class="bundle__name serif">Freezer fill</div>
+          <div class="bundle__qty">6 pouches</div>
+          <div class="bundle__price price-font">£24.00</div>
+          <div class="bundle__each">£4.00 per pouch</div>
+          <span class="bundle__save">Save £3</span>
+        </div>
+      </div>
+
+      <!-- Delivery check -->
+      <div class="deliver-card">
+        <h2 class="display-h">Where are we delivering?</h2>
+        <p>Pop in your postcode and we'll tell you if we're on your street yet.</p>
+        <div class="pc-row">
+          <input type="text" class="pc-input" id="postcode" placeholder="e.g. SE5 8AB" autocomplete="postal-code" aria-label="Postcode">
+          <button class="btn" id="check-btn" type="button">Check</button>
+        </div>
+        <div class="pc-error hidden" id="pc-error"></div>
+        <div class="result" id="result"></div>
+      </div>
+
     </div>
   </div>
-</section>
+</main>
 
 
 <div class="wave" style="background:var(--cream-pale);">
-  <svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0,28 C240,0 480,56 720,28 C960,0 1200,48 1440,28 L1440,60 L0,60 Z" fill="#F5EDD9"/>
+  <svg viewBox="0 0 1440 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,24 C240,48 480,0 720,24 C960,48 1200,4 1440,24 L1440,50 L0,50 Z" fill="#F5EDD9"/>
   </svg>
 </div>
 
 
-<!-- ══ BUNDLES ══ -->
-<section class="section section--bundles" id="bundles">
-  <h2 class="display-h section-title">Pick your pack</h2>
-  <p class="section-sub">The more you stock up, the cheaper each pouch gets.</p>
-
-  <div class="bundle-grid">
-    <div class="bundle selected" data-bundle="starter" data-qty="3" data-price="13.50" data-label="Starter pack — 3 pouches" tabindex="0" role="button" aria-pressed="true">
-      <div class="bundle__name">Starter pack</div>
-      <div class="bundle__qty">3 pouches</div>
-      <div class="bundle__price">£13.50</div>
-      <div class="bundle__each">£4.50 per pouch</div>
-      <div class="bundle__radio">✓ Selected</div>
-    </div>
-
-    <div class="bundle" data-bundle="freezer" data-qty="6" data-price="24.00" data-label="Freezer fill — 6 pouches" tabindex="0" role="button" aria-pressed="false">
-      <div class="bundle__tag">Best value</div>
-      <div class="bundle__name">Freezer fill</div>
-      <div class="bundle__qty">6 pouches</div>
-      <div class="bundle__price">£24.00</div>
-      <div class="bundle__each">£4.00 per pouch</div>
-      <span class="bundle__save">Save £3</span>
-      <div class="bundle__radio">✓ Selected</div>
-    </div>
+<!-- ══ COMING NEXT ══ -->
+<section class="section--soon" id="soon">
+  <div class="soon-head">
+    <h2 class="display-h">Coming next</h2>
+    <p>Two more flavours are ready to go. You decide which we make first.</p>
   </div>
-
-  <p class="delivery-note">Delivery included. No subscription, no commitment.</p>
-</section>
-
-
-<div class="wave" style="background:var(--cream);">
-  <svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0,28 C240,56 480,0 720,28 C960,56 1200,8 1440,28 L1440,58 L0,58 Z" fill="#C4461A"/>
-  </svg>
-</div>
-
-
-<!-- ══ POSTCODE CHECK ══ -->
-<section class="section section--check" id="check">
-  <div class="check-card">
-    <h2>Where are we delivering?</h2>
-    <p>Pop in your postcode and we'll tell you if we're on your street yet.</p>
-
-    <div class="pc-row" id="pc-row">
-      <input type="text" class="pc-input" id="postcode" placeholder="e.g. SE5 8AB" autocomplete="postal-code" aria-label="Postcode">
-      <button class="btn" id="check-btn" type="button">Check</button>
-    </div>
-    <div class="pc-error hidden" id="pc-error"></div>
-
-    <div class="result" id="result"></div>
-  </div>
-</section>
-
-
-<!-- ══ Hidden templates — Netlify needs these forms in the static HTML ══ -->
-<div class="hidden" aria-hidden="true">
-
-  <!-- Waitlist: areas we don't reach yet -->
-  <form name="delivery-waitlist" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
-    <input type="hidden" name="form-name" value="delivery-waitlist">
-    <input name="bot-field">
-    <input type="text" name="postcode">
-    <input type="email" name="email">
-    <input type="text" name="bundle">
-    <input type="text" name="next-flavour">
-  </form>
-
-  <!-- Flavour vote -->
-  <form name="flavour-vote" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
-    <input type="hidden" name="form-name" value="flavour-vote">
-    <input name="bot-field">
-    <input type="email" name="email">
-    <input type="text" name="flavour">
-  </form>
-
-</div>
-
-
-<div class="wave" style="background:var(--orange);">
-  <svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0,28 C240,0 480,56 720,28 C960,0 1200,48 1440,28 L1440,60 L0,60 Z" fill="#FDF8EC"/>
-  </svg>
-</div>
-
-
-<!-- ══ COMING SOON + VOTE ══ -->
-<section class="section section--soon" id="soon">
-  <h2 class="display-h section-title">Coming next</h2>
-  <p class="section-sub">Two more flavours are ready to go. You decide which we make first.</p>
 
   <div class="soon-grid">
     <div class="soon-card">
-      <div class="soon-card__name">Cinnamon Apple</div>
+      <div class="soon-card__name serif">Cinnamon Apple</div>
       <p class="soon-card__desc">Like a little bowl of apple crumble, but for breakfast. Cosy, warming and just sweet enough.</p>
     </div>
     <div class="soon-card">
-      <div class="soon-card__name">Carrot Cake</div>
+      <div class="soon-card__name serif">Carrot Cake</div>
       <p class="soon-card__desc">All the fun of carrot cake, with a sneaky serving of veg thrown in. They'll never know, and you absolutely will.</p>
     </div>
   </div>
@@ -485,11 +389,30 @@
     </div>
     <button class="btn btn--full" type="submit">Cast my vote ♥</button>
   </form>
-  <div class="panel hidden" id="vote-thanks" style="max-width:460px;margin:0 auto;">
+  <div class="panel hidden" id="vote-thanks" style="max-width:420px;margin:0 auto;">
     <div class="panel__title">Noted ♥</div>
     <p class="panel__text" style="margin:0;">Thanks — we'll let you know the moment it's in the freezer.</p>
   </div>
 </section>
+
+
+<!-- Netlify needs these forms present in the static HTML to detect them -->
+<div class="hidden" aria-hidden="true">
+  <form name="delivery-waitlist" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="delivery-waitlist">
+    <input name="bot-field">
+    <input type="text" name="postcode">
+    <input type="email" name="email">
+    <input type="text" name="bundle">
+    <input type="text" name="next-flavour">
+  </form>
+  <form name="flavour-vote" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="flavour-vote">
+    <input name="bot-field">
+    <input type="email" name="email">
+    <input type="text" name="flavour">
+  </form>
+</div>
 
 
 <footer>
@@ -503,36 +426,30 @@
 
 
 <script>
-/* ════════════════════════════════════════════════════════
-   SETUP — the two things to fill in
-   ════════════════════════════════════════════════════════ */
-
-// 1. Paste your Stripe payment links here (from the Stripe dashboard)
+/* ═══ SETUP ═══════════════════════════════════════════
+   Stripe payment links, and the postcodes you deliver to.
+   Add to DELIVERS_TO as new areas unlock: ['SE5', 'SE22']
+   ═══════════════════════════════════════════════════ */
 const STRIPE_LINKS = {
   starter: 'https://buy.stripe.com/9B6eV62tRgnC97P1ai63K00',
   freezer: 'https://buy.stripe.com/3cI5kwecz3AQes96uC63K01'
 };
-
-// 2. Outward postcodes you deliver to today. Add more as areas unlock.
 const DELIVERS_TO = ['SE5'];
-
-/* ════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════ */
 
 let selected = { bundle: 'starter', qty: 3, price: 13.50, label: 'Starter pack — 3 pouches' };
 
-// ── Bundle picker ──
 const bundles = document.querySelectorAll('.bundle');
 function pick(el) {
-  bundles.forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-pressed', 'false'); });
+  bundles.forEach(b => { b.classList.remove('selected'); b.setAttribute('aria-pressed','false'); });
   el.classList.add('selected');
-  el.setAttribute('aria-pressed', 'true');
+  el.setAttribute('aria-pressed','true');
   selected = {
     bundle: el.dataset.bundle,
     qty: parseInt(el.dataset.qty, 10),
     price: parseFloat(el.dataset.price),
     label: el.dataset.label
   };
-  // If a result is already showing, refresh it for the new choice
   if (lastPostcode) showResult(lastPostcode);
 }
 bundles.forEach(b => {
@@ -542,21 +459,17 @@ bundles.forEach(b => {
   });
 });
 
-// ── Postcode handling ──
 const pcInput = document.getElementById('postcode');
 const pcError = document.getElementById('pc-error');
 const result  = document.getElementById('result');
 let lastPostcode = null;
 
-/* Pull the outward code (SE5, SW8, EC1A) from a UK postcode.
-   The inward code is always exactly 3 characters — digit, letter,
-   letter — so for a full postcode the outward code is simply
-   everything before the final three. We also accept an outward
-   code typed on its own. */
+/* The inward code is always 3 characters (digit, letter, letter),
+   so the outward code is everything before the final three. */
 function outward(raw) {
   const clean = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  if (/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(clean)) return clean.slice(0, -3);  // full postcode
-  if (/^[A-Z]{1,2}\d[A-Z\d]?$/.test(clean)) return clean;                          // outward only
+  if (/^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$/.test(clean)) return clean.slice(0, -3);
+  if (/^[A-Z]{1,2}\d[A-Z\d]?$/.test(clean)) return clean;
   return null;
 }
 
@@ -575,16 +488,13 @@ function check() {
   lastPostcode = out;
   showResult(out);
 }
-
 document.getElementById('check-btn').addEventListener('click', check);
 pcInput.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
 
-// ── Render the right panel ──
 function showResult(out) {
   const delivers = DELIVERS_TO.includes(out);
   result.innerHTML = delivers ? deliveryPanel(out) : waitlistPanel(out);
   if (!delivers) wireWaitlist(out);
-  result.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 function deliveryPanel(out) {
@@ -592,10 +502,10 @@ function deliveryPanel(out) {
   const notReady = !link || link.indexOf('PASTE_STRIPE') === 0;
   return `
     <div class="panel">
-      <div class="panel__title">Good news — we deliver to ${out} ♥</div>
-      <p class="panel__text">You're in our delivery patch. Let's get these in your freezer.</p>
-      ${notReady ? '<div class="setup-warn">⚠ Setup needed: add your Stripe payment link in the SETUP block at the bottom of shop.html.</div>' : ''}
-      <div class="order-summary">
+      <div class="panel__title">We deliver to ${out} ♥</div>
+      <p class="panel__text">You're in our patch. Let's get these in your freezer.</p>
+      ${notReady ? '<div class="setup-warn">⚠ Setup needed: add your Stripe link in the SETUP block in shop.html.</div>' : ''}
+      <div class="summary">
         <div class="row"><span>${selected.label}</span><span>£${selected.price.toFixed(2)}</span></div>
         <div class="row"><span>Delivery to ${out}</span><span>Included</span></div>
         <div class="row total"><span>Total</span><span>£${selected.price.toFixed(2)}</span></div>
@@ -611,10 +521,7 @@ function waitlistPanel(out) {
   return `
     <div class="panel">
       <div class="panel__title">Not quite yet — but you can help</div>
-      <p class="panel__text">
-        We're not in ${out} today. We open up a new area once enough families nearby are on the list,
-        so adding your name genuinely brings it closer.
-      </p>
+      <p class="panel__text">We're not in ${out} today. We open a new area once enough families nearby are on the list, so adding your name genuinely brings it closer.</p>
       <form id="wl-form">
         <div class="field">
           <label for="wl-email">Your email</label>
@@ -634,13 +541,11 @@ function waitlistPanel(out) {
     </div>`;
 }
 
-// ── Submit helper (Netlify Forms, AJAX so nobody leaves the page) ──
 async function postToNetlify(formName, data) {
-  const body = new URLSearchParams({ 'form-name': formName, ...data }).toString();
   await fetch('/', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body
+    body: new URLSearchParams({ 'form-name': formName, ...data }).toString()
   });
 }
 
@@ -661,10 +566,7 @@ function wireWaitlist(out) {
       result.innerHTML = `
         <div class="panel">
           <div class="panel__title">You're on the ${out} list ♥</div>
-          <p class="panel__text" style="margin:0;">
-            We'll email you the moment we're delivering to you. Know someone nearby who'd want this?
-            Send them our way — the more of you there are, the sooner we're on your street.
-          </p>
+          <p class="panel__text" style="margin:0;">We'll email you the moment we're delivering to you. Know someone nearby who'd want this? Send them our way — the more of you there are, the sooner we're on your street.</p>
         </div>`;
     } catch (err) {
       btn.disabled = false; btn.textContent = 'Try again';
@@ -672,7 +574,6 @@ function wireWaitlist(out) {
   });
 }
 
-// ── Flavour vote ──
 const voteForm = document.getElementById('vote-form');
 voteForm.addEventListener('submit', async e => {
   e.preventDefault();

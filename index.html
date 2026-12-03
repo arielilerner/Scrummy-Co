@@ -42,6 +42,11 @@
 
     /* ─── SHARED DISPLAY HEADING ─── */
     /* One rule for every big heading on the page — identical font + size */
+    .display-h, .product-card__name {
+      font-variant-ligatures: none;
+      -webkit-font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
+      font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
+    }
     .display-h {
       font-family: 'Recoleta', 'Playfair Display', serif;
       font-size: clamp(38px, 5.5vw, 68px);
@@ -201,6 +206,7 @@
     .product-grid {
       display: grid; grid-template-columns: repeat(3, 1fr);
       gap: 26px; max-width: 1280px; margin: 0 auto;
+      align-items: stretch;
     }
     .product-card {
       background: white; border-radius: 24px; overflow: hidden;
@@ -216,9 +222,10 @@
     .product-card--carrot  { border-top: 4px solid var(--orange); }
     .product-card__img {
       width: 100%;
-      /* Matches the source crop (896x650) so the full frame shows, uncropped */
-      aspect-ratio: 896 / 650;
-      object-fit: cover;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      background: white;
+      padding: 14px;
       transition: transform 0.5s var(--ease);
     }
     .product-card:hover .product-card__img { transform: scale(1.05); }
@@ -228,6 +235,31 @@
       font-size: 28px; font-weight: 700; color: var(--orange); margin-bottom: 8px;
     }
     .product-card__desc { font-size: 17px; line-height: 1.6; color: var(--navy); opacity: 0.7; }
+
+    /* Flavours we haven't made yet: no photo, dashed outline so it
+       reads as a placeholder rather than something you can buy */
+    .product-card--soon {
+      background: transparent;
+      border: 2.5px dashed rgba(28,43,82,0.22);
+      box-shadow: none;
+      display: flex; flex-direction: column; justify-content: center;
+      text-align: center; padding: 40px 26px;
+    }
+    .product-card--soon:hover { transform: none; box-shadow: none; }
+    .product-card--soon .product-card__name { color: var(--orange); }
+    .soon-badge {
+      display: inline-block; margin: 0 auto 14px;
+      background: var(--yellow); color: var(--navy);
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 5px 14px; border-radius: 99px;
+    }
+    .shop-cta {
+      display: inline-block; margin-top: 18px;
+      background: var(--orange); color: #fff; text-decoration: none;
+      font-size: 16px; font-weight: 700; padding: 12px 26px; border-radius: 99px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .shop-cta:hover { background: #A33614; transform: translateY(-2px); }
 
     /* ══════════════════════════════════════════════
        WHY WE'RE SCRUMMY — built from the packaging
@@ -555,30 +587,29 @@
 <section class="section section--pancakes" id="pancakes">
   <div data-reveal>
     <h2 class="display-h section-title">Meet the pancakes</h2>
-    <p class="section-sub">Three flavours. Real ingredients. Ready in moments.</p>
+    <p class="section-sub">Real ingredients, ready in moments. Banana's here — two more on the way.</p>
   </div>
 
   <div class="product-grid">
     <div class="product-card product-card--banana" data-reveal="scale">
-      <img src="images/Banana_card.png" alt="Banana Oat Pancakes" class="product-card__img">
+      <img src="images/pouch-front.jpg" alt="Banana Oat Pancakes, 180g pouch" class="product-card__img">
       <div class="product-card__body">
         <h3 class="product-card__name">Banana</h3>
         <p class="product-card__desc">The one that started it all. Sweet, familiar and loved by every little one. The perfect first pancake.</p>
+        <a href="shop.html" class="shop-cta">Shop banana ♥</a>
       </div>
     </div>
-    <div class="product-card product-card--apple" data-reveal="scale">
-      <img src="images/Apple_card.png" alt="Cinnamon Apple Oat Pancakes" class="product-card__img">
-      <div class="product-card__body">
-        <h3 class="product-card__name">Cinnamon Apple</h3>
-        <p class="product-card__desc">Like a little bowl of apple crumble, but for breakfast. Cosy, warming and just sweet enough.</p>
-      </div>
+
+    <div class="product-card product-card--soon" data-reveal="scale">
+      <span class="soon-badge">Coming soon</span>
+      <h3 class="product-card__name">Cinnamon Apple</h3>
+      <p class="product-card__desc">Like a little bowl of apple crumble, but for breakfast. Cosy, warming and just sweet enough.</p>
     </div>
-    <div class="product-card product-card--carrot" data-reveal="scale">
-      <img src="images/Carrot_card.png" alt="Carrot Cake Oat Pancakes" class="product-card__img">
-      <div class="product-card__body">
-        <h3 class="product-card__name">Carrot Cake</h3>
-        <p class="product-card__desc">All the fun of carrot cake, with a sneaky serving of veg thrown in. They'll never know, and you absolutely will.</p>
-      </div>
+
+    <div class="product-card product-card--soon" data-reveal="scale">
+      <span class="soon-badge">Coming soon</span>
+      <h3 class="product-card__name">Carrot Cake</h3>
+      <p class="product-card__desc">All the fun of carrot cake, with a sneaky serving of veg thrown in. They'll never know, and you absolutely will.</p>
     </div>
   </div>
 </section>
